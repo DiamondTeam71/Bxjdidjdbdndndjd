@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎨 Color Win Multiplayer Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  font-family:'Poppins',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:#fff;
+  flex-direction:column;
+}
+
+.container {
+  width:100%;
+  max-width:500px;
+  padding:25px 20px;
+  background:rgba(255,255,255,0.08);
+  border-radius:25px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  text-align:center;
+  margin-bottom:20px;
+  backdrop-filter:blur(10px);
+}
+
+h1 {
+  margin-bottom:20px;
+  font-size:34px;
+  color:#facc15;
+  text-shadow:0 3px 10px rgba(0,0,0,0.6);
+}
+
+input, button {
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border:none;
+  border-radius:15px;
+  font-weight:600;
+  font-size:16px;
+  transition:all 0.25s ease;
+}
+
+input {
+  background:rgba(255,255,255,0.12);
+  color:#fff;
+  text-align:center;
+}
+input:focus {
+  background:rgba(255,255,255,0.2);
+  outline:none;
+}
+
+button {
+  cursor:pointer;
+  background:#4ade80;
+  color:#000;
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(0,0,0,0.4);
+}
+button:hover {
+  background:#22c55e;
+  transform:scale(1.05);
+}
+
+#balance {
+  font-size:22px;
+  margin:15px 0;
+  background:rgba(255,255,255,0.12);
+  padding:12px;
+  border-radius:15px;
+  text-shadow:0 2px 6px rgba(0,0,0,0.5);
+}
+
+#status {
+  margin-top:15px;
+  font-size:18px;
+  font-weight:600;
+  text-shadow:0 1px 5px rgba(0,0,0,0.5);
+}
+
+#history {
+  margin-top:20px;
+  background:rgba(255,255,255,0.08);
+  padding:15px;
+  border-radius:20px;
+  max-height:250px;
+  overflow-y:auto;
+  backdrop-filter:blur(6px);
+}
+#history h2 {
+  font-size:20px;
+  margin-bottom:10px;
+  color:#facc15;
+}
+#history li {
+  margin:6px 0;
+  padding:8px 12px;
+  border-radius:12px;
+  background:rgba(0,0,0,0.25);
+  font-size:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.win { color:#4ade80; font-weight:600; }
+.lose { color:#ef4444; font-weight:600; }
+
+.modal-bg {
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+
+.modal {
+  background:rgba(255,255,255,0.05);
+  padding:30px 25px;
+  border-radius:25px;
+  max-width:400px;
+  width:90%;
+  text-align:center;
+  box-shadow:0 12px 40px rgba(0,0,0,0.6);
+  animation:popup 0.3s ease-out;
+  position:relative;
+  backdrop-filter:blur(10px);
+}
+@keyframes popup {
+  0%{transform:scale(0.7);opacity:0;}
+  100%{transform:scale(1);opacity:1;}
+}
+.modal h2 {
+  margin-bottom:15px;
+  font-size:26px;
+  color:#facc15;
+  text-shadow:0 2px 6px rgba(0,0,0,0.5);
+}
+.modal input {
+  margin-top:10px;
+  background:rgba(255,255,255,0.15);
+  color:#fff;
+  text-align:center;
+}
+.modal button {
+  margin-top:15px;
+  background:#4ade80;
+  color:#000;
+  font-weight:700;
+}
+.modal button:hover {
+  background:#22c55e;
+}
+.close-btn {
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:22px;
+  font-weight:bold;
+  cursor:pointer;
+  color:#ef4444;
+}
+
+/* Color grid */
+#colorGrid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+  gap:12px;
+  margin:20px 0;
+}
+
+.colorBtn {
+  padding:18px;
+  border-radius:15px;
+  font-weight:700;
+  color:#fff;
+  cursor:pointer;
+  transition:all 0.25s ease, box-shadow 0.25s ease;
+  text-align:center;
+  box-shadow:0 4px 15px rgba(0,0,0,0.3);
+  user-select:none;
+}
+.colorBtn:hover {
+  transform:scale(1.08);
+  box-shadow:0 6px 18px rgba(0,0,0,0.4);
+}
+
+/* Color variations */
+.color-red{background:#ef4444;}
+.color-green{background:#4ade80;}
+.color-blue{background:#3b82f6;}
+.color-yellow{background:#facc15; color:#000;}
+.color-purple{background:#8b5cf6;}
+.color-pink{background:#ec4899;}
+.color-orange{background:#f97316;}
+.color-teal{background:#14b8a6;}
+.color-cyan{background:#06b6d4;}
+.color-lime{background:#84cc16; color:#000;}
+.color-indigo{background:#6366f1;}
+</style>
+</head>
+<body>
+
+<div class="container" id="authContainer">
+<h1>🎨 Color Win</h1>
+<input type="text" id="usernameInput" placeholder="Username">
+<input type="password" id="passwordInput" placeholder="Password">
+<button id="registerBtn">Register</button>
+<button id="loginBtn">Login</button>
+<div id="authStatus"></div>
+</div>
+
+<div class="container" id="gameContainer" style="display:none;">
+<h1>🎨 Color Win Multiplayer</h1>
+<div id="balance"></div>
+
+<button id="depositBtn">💳 Deposit</button>
+<button id="withdrawBtn">🏧 Withdraw</button>
+
+<div id="colorGrid">
+  <button class="colorBtn color-red" data-color="red">Red</button>
+  <button class="colorBtn color-green" data-color="green">Green</button>
+  <button class="colorBtn color-blue" data-color="blue">Blue</button>
+  <button class="colorBtn color-yellow" data-color="yellow">Yellow</button>
+  <button class="colorBtn color-purple" data-color="purple">Purple</button>
+  <button class="colorBtn color-pink" data-color="pink">Pink</button>
+  <button class="colorBtn color-orange" data-color="orange">Orange</button>
+  <button class="colorBtn color-teal" data-color="teal">Teal</button>
+  <button class="colorBtn color-cyan" data-color="cyan">Cyan</button>
+  <button class="colorBtn color-lime" data-color="lime">Lime</button>
+  <button class="colorBtn color-indigo" data-color="indigo">Indigo</button>
+</div>
+
+<input type="number" id="betInput" placeholder="Enter Bet Amount (৳)">
+<button id="betBtn">Place Bet</button>
+<div id="status">Choose a color & place your bet!</div>
+
+<div id="history"><h2>📜 Online History</h2><ul id="historyList"></ul></div>
+
+<!-- Deposit Modal -->
+<div class="modal-bg" id="depositModal">
+  <div class="modal">
+    <span class="close-btn" id="closeDeposit">&times;</span>
+    <h2>💳 Deposit Money</h2>
+    <p>Send Money to <b>+8801746009101</b> (Bkash)</p>
+    <input type="text" id="trxId" placeholder="Transaction ID">
+    <input type="number" id="depositAmount" placeholder="Amount 200-30000">
+    <button id="submitDeposit">Submit</button>
+  </div>
+</div>
+
+<!-- Withdraw Modal -->
+<div class="modal-bg" id="withdrawModal">
+  <div class="modal">
+    <span class="close-btn" id="closeWithdraw">&times;</span>
+    <h2>🏧 Withdraw Money</h2>
+    <input type="text" id="withdrawNumber" placeholder="Bkash Number (+88)">
+    <input type="number" id="withdrawAmount" placeholder="Amount 1000-10000">
+    <button id="withdrawBtnModal">Submit</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAtqi7D6Pn6JOdrscG1gBbpaB2R3PA_3Fk",
+  authDomain: "srabonprogrammer-98739.firebaseapp.com",
+  databaseURL: "https://srabonprogrammer-98739-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "srabonprogrammer-98739",
+  storageBucket: "srabonprogrammer-98739.appspot.com",
+  messagingSenderId: "213761619015"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const auth = firebase.auth();
+
+const authContainer = document.getElementById('authContainer');
+const gameContainer = document.getElementById('gameContainer');
+const usernameInput = document.getElementById('usernameInput');
+const passwordInput = document.getElementById('passwordInput');
+const registerBtn = document.getElementById('registerBtn');
+const loginBtn = document.getElementById('loginBtn');
+const authStatus = document.getElementById('authStatus');
+
+const balanceEl = document.getElementById('balance');
+const statusEl = document.getElementById('status');
+const betInput = document.getElementById('betInput');
+const betBtn = document.getElementById('betBtn');
+const historyList = document.getElementById('historyList');
+
+const depositBtnEl = document.getElementById('depositBtn');
+const depositModal = document.getElementById('depositModal');
+const closeDeposit = document.getElementById('closeDeposit');
+const submitDeposit = document.getElementById('submitDeposit');
+const trxId = document.getElementById('trxId');
+const depositAmount = document.getElementById('depositAmount');
+
+const withdrawBtnEl = document.getElementById('withdrawBtn');
+const withdrawModal = document.getElementById('withdrawModal');
+const closeWithdraw = document.getElementById('closeWithdraw');
+const withdrawNumber = document.getElementById('withdrawNumber');
+const withdrawAmount = document.getElementById('withdrawAmount');
+const withdrawBtnModal = document.getElementById('withdrawBtnModal');
+
+const colorButtons = document.querySelectorAll('.colorBtn');
+
+let currentUser = null;
+let balance = 0;
+let selectedColor = null;
+
+registerBtn.addEventListener('click', () => {
+  const username = usernameInput.value.trim();
+  const password = passwordInput.value.trim();
+  if(!username || !password) { authStatus.textContent = "Enter username & password"; return; }
+  auth.createUserWithEmailAndPassword(username+"@colorwin.com", password)
+      .then(u => {
+          currentUser = u.user;
+          db.ref('users/'+currentUser.uid).set({username, balance:10});
+          balance = 10;
+          showGame();
+      })
+      .catch(e => authStatus.textContent = e.message);
+});
+
+loginBtn.addEventListener('click', () => {
+  const username = usernameInput.value.trim();
+  const password = passwordInput.value.trim();
+  if(!username || !password) { authStatus.textContent = "Enter username & password"; return; }
+  auth.signInWithEmailAndPassword(username+"@colorwin.com", password)
+      .then(u => {
+          currentUser = u.user;
+          db.ref('users/'+currentUser.uid).once('value', s => {
+              balance = s.val().balance || 10;
+              showGame();
+          });
+      })
+      .catch(e => authStatus.textContent = e.message);
+});
+
+auth.onAuthStateChanged(u => {
+  if(u){
+      currentUser = u;
+      db.ref('users/'+currentUser.uid).once('value', s => {
+          balance = s.val().balance || 10;
+          showGame();
+      });
+  }
+});
+
+function showGame(){
+  authContainer.style.display = 'none';
+  gameContainer.style.display = 'block';
+  updateBalance();
+}
+
+function updateBalance(){
+  balanceEl.textContent = "💰 Balance: ৳"+balance.toFixed(2);
+  if(currentUser)
+      db.ref('users/'+currentUser.uid+'/balance').set(balance);
+}
+
+depositBtnEl.addEventListener('click', ()=>depositModal.style.display='flex');
+closeDeposit.addEventListener('click', ()=>depositModal.style.display='none');
+submitDeposit.addEventListener('click', ()=>{
+  let amt = parseFloat(depositAmount.value);
+  let trx = trxId.value.trim();
+  if(!amt || amt<200 || amt>30000){ alert("Enter valid amount 200-30000"); return; }
+  if(!trx){ alert("Enter Transaction ID"); return; }
+
+  db.ref('admin/deposit_requests').push({
+      uid: currentUser.uid,
+      username: usernameInput.value,
+      amount: amt,
+      trxId: trx,
+      timestamp: Date.now(),
+      status: 'pending'
+  });
+
+  depositModal.style.display='none';
+  alert("Deposit request sent! Wait for admin approval.");
+});
+
+withdrawBtnEl.addEventListener('click', ()=>withdrawModal.style.display='flex');
+closeWithdraw.addEventListener('click', ()=>withdrawModal.style.display='none');
+withdrawBtnModal.addEventListener('click', ()=>{
+  let amt = parseFloat(withdrawAmount.value);
+  let number = withdrawNumber.value.trim();
+  if(!amt || amt<1000 || amt>10000){ alert("Enter valid amount 1000-10000"); return; }
+  if(!number || !number.startsWith("+88")){ alert("Enter valid Bkash number"); return; }
+
+  db.ref('admin/withdraw_requests').push({
+      uid: currentUser.uid,
+      username: usernameInput.value,
+      amount: amt,
+      number: number,
+      timestamp: Date.now(),
+      status: 'pending'
+  });
+
+  withdrawModal.style.display='none';
+  alert("Withdraw request sent! Wait for admin approval.");
+});
+
+colorButtons.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+      colorButtons.forEach(b=>b.style.outline='none');
+      btn.style.outline='3px solid #facc15';
+      selectedColor = btn.dataset.color;
+  });
+});
+
+betBtn.addEventListener('click', ()=>{
+  let betAmt = parseFloat(betInput.value);
+  if(!betAmt){ statusEl.textContent="Enter a bet amount"; return; }
+  if(betAmt<10){ statusEl.textContent="Min bet: 10"; return; }
+  if(betAmt>10000){ statusEl.textContent="Max bet: 10000"; return; }
+  if(balance<betAmt){ statusEl.textContent="Not enough balance"; return; }
+  if(!selectedColor){ statusEl.textContent="Select a color"; return; }
+
+  balance -= betAmt;
+  updateBalance();
+
+  const colors = ["red","green","blue","yellow","purple","pink","orange","teal","cyan","lime","indigo"];
+  let winningColor = colors[Math.floor(Math.random()*colors.length)];
+
+  if(Math.random()<0.3)
+    winningColor = winningColor===selectedColor ? colors[(colors.indexOf(selectedColor)+1)%colors.length] : selectedColor;
+
+  let multiplier = 1;
+  let chance = Math.random();
+  if(chance<0.05) multiplier = 5;
+  else if(chance<0.15) multiplier = 3;
+  else if(chance<0.3) multiplier = 2;
+
+  let win = selectedColor===winningColor;
+  let winAmount = win ? betAmt*multiplier : 0;
+
+  if(win){
+    balance += winAmount;
+    updateBalance();
+    statusEl.innerHTML=`✅ You chose ${selectedColor}! Winning color: ${winningColor}. You won ৳${winAmount.toFixed(2)} (x${multiplier})`;
+  } else {
+    statusEl.innerHTML=`❌ You chose ${selectedColor}. Winning color: ${winningColor}. You lost ৳${betAmt.toFixed(2)}`;
+  }
+
+  let li = document.createElement('li');
+  li.textContent = `${new Date().toLocaleTimeString()} - Chose: ${selectedColor}, Win Color: ${winningColor}, Amount: ${winAmount.toFixed(2)}`;
+  li.className = win ? "win" : "lose";
+  historyList.prepend(li);
+
+  selectedColor = null;
+  colorButtons.forEach(b=>b.style.outline='none');
+});
+</script>
+</body>
+</html>
+

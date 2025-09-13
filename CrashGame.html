@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 Pro Multiplayer Crash Game 🔥</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    margin-bottom: 20px;
+    backdrop-filter: blur(8px);
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 32px;
+    color: #facc15;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+input, button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+input {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+input:focus {
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+}
+
+button {
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #4ade80;
+    color: #000;
+    font-weight: 700;
+}
+
+button:hover {
+    background: #22c55e;
+    transform: scale(1.05);
+}
+
+#multiplier {
+    font-size: 54px;
+    font-weight: bold;
+    margin: 25px 0;
+    color: #4ade80;
+    transition: color 0.2s;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+#balance {
+    font-size: 22px;
+    margin: 12px 0;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 12px;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+}
+
+#status {
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+#history {
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px;
+    border-radius: 20px;
+    max-height: 250px;
+    overflow-y: auto;
+    backdrop-filter: blur(5px);
+}
+
+#history h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #facc15;
+}
+
+#history li {
+    margin: 6px 0;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.25);
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.win {
+    color: #4ade80;
+    font-weight: 600;
+}
+
+.lose {
+    color: #ef4444;
+    font-weight: 600;
+}
+
+#timer {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #facc15;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.modal-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 25px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+    animation: popup 0.3s ease-out;
+    position: relative;
+    backdrop-filter: blur(8px);
+}
+
+@keyframes popup {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.modal h2 {
+    margin-bottom: 15px;
+    font-size: 26px;
+    color: #facc15;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.modal input {
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    text-align: center;
+}
+
+.modal button {
+    margin-top: 15px;
+    background: #4ade80;
+    color: #000;
+    font-weight: 700;
+}
+
+.modal button:hover {
+    background: #22c55e;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #ef4444;
+}
+
+/* Show X button */
+.x-btn {
+  margin-top: 15px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color: #000;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(250, 204, 21, 0.4);
+}
+.x-btn:hover {
+  background: linear-gradient(135deg, #fbbf24, #facc15);
+  transform: scale(1.05);
+}
+
+/* X History modal design */
+.x-modal {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  animation: popup 0.3s ease-out;
+}
+
+/* Close button */
+#closeMyX {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #f87171;
+  transition: all 0.2s ease;
+}
+#closeMyX:hover {
+  color: #ef4444;
+  transform: scale(1.2);
+}
+
+/* Title */
+.x-modal h2 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: #facc15;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* List design */
+#myXList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+#myXList li {
+  margin: 8px 0;
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(250,204,21,0.2), rgba(34,197,94,0.2));
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+#myXList li:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, rgba(250,204,21,0.4), rgba(34,197,94,0.4));
+}
+</style>
+</head>
+<body>
+<div class="container" id="authContainer">
+<h1>🔥 Crash Game 🔥</h1>
+<input type="text" id="usernameInput" placeholder="Username">
+<input type="password" id="passwordInput" placeholder="Password">
+<button id="registerBtn">Register</button>
+<button id="loginBtn">Login</button>
+<div id="authStatus"></div>
+</div>
+<div class="container" id="gameContainer" style="display:none;">
+<h1>🔥 Multiplayer Crash 🔥</h1>
+<div id="balance"></div>
+<button id="depositBtn">💳 Deposit</button>
+<button id="withdrawBtn">🏧 Withdraw</button>
+<button id="showMyXBtn" class="x-btn">
+  📊 Show My X History
+</button>
+
+<div class="modal-bg" id="myXModal">
+  <div class="modal x-modal">
+    <span class="close-btn" id="closeMyX">&times;</span>
+    <h2>📊 My 24h X History</h2>
+    <ul id="myXList"></ul>
+  </div>
+</div>
+<div id="multiplier">1.00x</div>
+<input type="number" id="betInput" placeholder="Enter Bet Amount (৳)">
+<input type="number" id="autoCashoutInput" step="0.1" placeholder="Auto Cashout at x">
+<button id="betBtn">Start Bet</button>
+<button id="cashoutBtn" style="display:none;">Cashout</button>
+<div id="status">Place your bet!</div>
+<div id="timer"></div>
+<div id="history"><h2>📜 Online History</h2><ul id="historyList"></ul></div>
+</div>
+<div class="modal-bg" id="depositModal">
+  <div class="modal">
+    <span class="close-btn" id="closeDeposit">&times;</span>
+    <h2>💳 Deposit Money</h2>
+    <p>Send Money to <b>+8801746009101</b> (Bkash)</p>
+    <input type="text" id="trxId" placeholder="Enter Transaction ID">
+    <input type="number" id="depositAmount" placeholder="Amount 200-30000">
+    <button id="submitDeposit">Submit</button>
+  </div>
+</div>
+<div class="modal-bg" id="withdrawModal">
+  <div class="modal">
+    <span class="close-btn" id="closeWithdraw">&times;</span>
+    <h2>🏧 Withdraw Money</h2>
+    <input type="text" id="withdrawNumber" placeholder="Your Bkash Number (+88)">
+    <input type="number" id="withdrawAmount" placeholder="Amount 1000-10000">
+    <button id="withdrawBtnModal">Submit</button>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+ const firebaseConfig = {
+    apiKey: "AIzaSyAtqi7D6Pn6JOdrscG1gBbpaB2R3PA_3Fk",
+    authDomain: "srabonprogrammer-98739.firebaseapp.com",
+    databaseURL: "https://srabonprogrammer-98739-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "srabonprogrammer-98739",
+    storageBucket: "srabonprogrammer-98739.appspot.com",
+    messagingSenderId: "213761619015"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+
+const authContainer = document.getElementById('authContainer');
+const gameContainer = document.getElementById('gameContainer');
+const usernameInput = document.getElementById('usernameInput');
+const passwordInput = document.getElementById('passwordInput');
+const registerBtn = document.getElementById('registerBtn');
+const loginBtn = document.getElementById('loginBtn');
+const authStatus = document.getElementById('authStatus');
+const balanceEl = document.getElementById('balance');
+const multiplierEl = document.getElementById('multiplier');
+const betBtn = document.getElementById('betBtn');
+const cashoutBtn = document.getElementById('cashoutBtn');
+const statusEl = document.getElementById('status');
+const betInput = document.getElementById('betInput');
+const autoCashoutInput = document.getElementById('autoCashoutInput');
+const historyList = document.getElementById('historyList');
+
+const depositBtnEl = document.getElementById('depositBtn');
+const depositModal = document.getElementById('depositModal');
+const closeDeposit = document.getElementById('closeDeposit');
+const submitDeposit = document.getElementById('submitDeposit');
+const trxId = document.getElementById('trxId');
+const depositAmount = document.getElementById('depositAmount');
+
+const withdrawBtnEl = document.getElementById('withdrawBtn');
+const withdrawModal = document.getElementById('withdrawModal');
+const closeWithdraw = document.getElementById('closeWithdraw');
+const withdrawNumber = document.getElementById('withdrawNumber');
+const withdrawAmount = document.getElementById('withdrawAmount');
+const withdrawBtnModal = document.getElementById('withdrawBtnModal');
+
+let currentUser = null;
+let balance = 0;
+let multiplier = 1;
+let crashPoint = 0;
+let inGame = false;
+let cashedOut = false;
+let betAmount = 0;
+let autoCashout = 0;
+let gameInterval = null;
+let currentRoundId = null;
+
+registerBtn.addEventListener('click', () => {
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value.trim();
+    if (!username || !password) {
+        authStatus.textContent = "Enter username & password";
+        return;
+    }
+    auth.createUserWithEmailAndPassword(username + "@crash.com", password)
+        .then(u => {
+            currentUser = u.user;
+            db.ref('users/' + currentUser.uid).set({ username, balance: 10 });
+            balance = 10;
+            showGame();
+        })
+        .catch(e => { authStatus.textContent = e.message; });
+});
+
+loginBtn.addEventListener('click', () => {
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value.trim();
+    if (!username || !password) {
+        authStatus.textContent = "Enter username & password";
+        return;
+    }
+    auth.signInWithEmailAndPassword(username + "@crash.com", password)
+        .then(u => {
+            currentUser = u.user;
+            db.ref('users/' + currentUser.uid).once('value', s => {
+                balance = s.val().balance || 10;
+                showGame();
+            });
+        })
+        .catch(e => { authStatus.textContent = e.message; });
+});
+
+auth.onAuthStateChanged(u => {
+    if (u) {
+        currentUser = u;
+        db.ref('users/' + currentUser.uid).once('value', s => {
+            balance = s.val().balance || 10;
+            showGame();
+        });
+    }
+});
+
+function showGame() {
+    authContainer.style.display = 'none';
+    gameContainer.style.display = 'block';
+    updateBalance();
+    showLast24hIncome();
+}
+
+function showMyXHistory() {
+    if (!currentUser) return;
+    const now = Date.now();
+    const oneHourAgo = now - 60 * 60 * 1000; // শুধু ১ ঘন্টা
+    const myXList = document.getElementById('myXList');
+    myXList.innerHTML = '';
+
+    db.ref('rounds').once('value', snap => {
+        const rounds = snap.val() || {};
+        let myX = [];
+
+        Object.values(rounds).forEach(round => {
+            if (round.timestamp < oneHourAgo) return; // ১ ঘন্টার আগের বাদ
+
+            if (round.bets && round.bets[currentUser.uid]) {
+                const bet = round.bets[currentUser.uid];
+                let label = "";
+                let color = "";
+
+                if (bet.cashedAt > 0) {
+                    // ইউজার ক্র্যাশের আগে cashout করেছে
+                    label = parseFloat(bet.cashedAt).toFixed(2) + "x";
+                    color = "green"; // সবুজ
+                } else {
+                    // ইউজার ক্র্যাশে হারেছে
+                    label = parseFloat(round.crashPoint).toFixed(2) + "x";
+                    color = "red"; // লাল
+                }
+
+                myX.push({ label, color });
+            }
+        });
+
+        if (myX.length > 0) {
+            myX.forEach(x => {
+                const li = document.createElement('li');
+                li.textContent = x.label;
+                li.style.color = x.color;
+                li.style.fontWeight = "700";
+                li.style.textAlign = "center";
+                li.style.margin = "6px 0";
+                li.style.padding = "8px 12px";
+                li.style.borderRadius = "12px";
+                li.style.background = "rgba(0,0,0,0.25)";
+                myXList.appendChild(li);
+            });
+        } else {
+            const li = document.createElement('li');
+            li.textContent = "No X records in last 1h";
+            myXList.appendChild(li);
+        }
+    });
+}
+
+// বোতাম ক্লিক করলে modal খুলবে
+document.getElementById('showMyXBtn').addEventListener('click', () => {
+    showMyXHistory();
+    document.getElementById('myXModal').style.display = 'flex';
+});
+
+// ক্রস ক্লিক করলে modal বন্ধ হবে
+document.getElementById('closeMyX').addEventListener('click', () => {
+    document.getElementById('myXModal').style.display = 'none';
+});
+
+function updateBalance() {
+    balanceEl.textContent = "💰 Balance: ৳" + balance.toFixed(2);
+    if (currentUser)
+        db.ref('users/' + currentUser.uid + '/balance').set(balance);
+}
+
+function refreshBalanceFromDB() {
+    if (currentUser) {
+        db.ref('users/' + currentUser.uid + '/balance').once('value', s => {
+            let serverBalance = s.val() || 0;
+            if (balance !== serverBalance) {
+                balance = serverBalance;
+                balanceEl.textContent = "💰 Balance: ৳" + balance.toFixed(2);
+            }
+        });
+    }
+}
+setInterval(refreshBalanceFromDB, 50);
+
+function generateCrashPoint() {
+    let r = Math.random();
+    if (r < 0.7) return (1 + Math.random()).toFixed(2);
+    else if (r < 0.85) return (2 + Math.random() * 5).toFixed(2);
+    else return 1.00.toFixed(2);
+}
+
+function startGame() {
+    if (inGame) { statusEl.textContent = "Wait current round!"; return; }
+    betAmount = parseFloat(betInput.value);
+    autoCashout = parseFloat(autoCashoutInput.value);
+
+    if (!betAmount) { statusEl.textContent = "Enter a bet amount!"; return; }
+    if (betAmount < 10) { statusEl.textContent = "Minimum bet: 10৳"; return; }
+    if (betAmount > 10000) { statusEl.textContent = "Maximum bet: 10000৳"; return; }
+    if (balance < betAmount) { statusEl.textContent = "Not enough balance!"; return; }
+
+    balance -= betAmount;
+    updateBalance();
+    multiplier = 1;
+    cashedOut = false;
+    inGame = true;
+    crashPoint = parseFloat(generateCrashPoint());
+    statusEl.textContent = "Game Started!";
+    betBtn.style.display = "none";
+    cashoutBtn.style.display = "block";
+    multiplierEl.style.color = "#4ade80";
+
+    currentRoundId = 'round_' + Date.now();
+    db.ref('rounds/' + currentRoundId).set({ crashPoint, timestamp: Date.now(), bets: {} });
+
+    gameInterval = setInterval(() => {
+        multiplier += 0.01;
+        multiplierEl.textContent = multiplier.toFixed(2) + "x";
+        if (!cashedOut && autoCashout && multiplier >= autoCashout) cashout();
+        if (multiplier >= crashPoint) endGame();
+    }, 100);
+}
+
+function cashout() {
+    if (inGame && !cashedOut) {
+        cashedOut = true;
+        clearInterval(gameInterval);
+        inGame = false;
+
+        let winAmount = betAmount * multiplier;
+
+        db.ref('users/' + currentUser.uid + '/balance').transaction(current => {
+            return (current || 0) + winAmount;
+        }, (error, committed, snapshot) => {
+            if (committed) {
+                balance = snapshot.val();
+                balanceEl.textContent = "💰 Balance: ৳" + balance.toFixed(2);
+            }
+        });
+
+        statusEl.textContent = `✅ You Won: ৳${winAmount.toFixed(2)}`;
+        multiplierEl.style.color = "#facc15";
+        cashoutBtn.style.display = "none";
+        betBtn.style.display = "block";
+
+        db.ref('rounds/' + currentRoundId + '/bets/' + currentUser.uid).set({
+            username: usernameInput.value,
+            bet: betAmount,
+            cashedAt: multiplier.toFixed(2),
+            won: winAmount.toFixed(2)
+        });
+    }
+}
+
+function showMyXHistory() {
+    if (!currentUser) return;
+
+    const now = Date.now();
+    const oneHourAgo = now - 60 * 60 * 1000; // শেষ ১ ঘন্টা
+    const myXList = document.getElementById('myXList');
+    myXList.innerHTML = '';
+
+    db.ref('rounds').once('value', snap => {
+        const rounds = snap.val() || {};
+        let myX = [];
+
+        Object.values(rounds).forEach(round => {
+            if (!round.timestamp || round.timestamp < oneHourAgo) return;
+
+            if (round.bets && round.bets[currentUser.uid]) {
+                const bet = round.bets[currentUser.uid];
+                let label = "";
+                let color = "";
+
+                const cashedAt = parseFloat(bet.cashedAt) || 0;
+                const crashPoint = parseFloat(round.crashPoint) || 1.00;
+
+                if (cashedAt > 0) {
+                    label = cashedAt.toFixed(2) + "x"; // সবুজ
+                    color = "green";
+                } else {
+                    label = crashPoint.toFixed(2) + "x"; // লাল
+                    color = "red";
+                }
+
+                myX.push({ label, color, timestamp: round.timestamp });
+            }
+        });
+
+        // লেটেস্ট উপরে দেখানোর জন্য sort
+        myX.sort((a, b) => b.timestamp - a.timestamp);
+
+        if (myX.length > 0) {
+            myX.forEach(x => {
+                const li = document.createElement('li');
+                li.textContent = x.label;
+                li.style.color = x.color;
+                li.style.fontWeight = "700";
+                li.style.textAlign = "center";
+                li.style.margin = "6px 0";
+                li.style.padding = "8px 12px";
+                li.style.borderRadius = "12px";
+                li.style.background = "rgba(0,0,0,0.25)";
+                myXList.appendChild(li);
+            });
+        } else {
+            const li = document.createElement('li');
+            li.textContent = "No X records in last 1h";
+            li.style.textAlign = "center";
+            li.style.color = "#999";
+            myXList.appendChild(li);
+        }
+    });
+}
+
+function endGame() {
+    clearInterval(gameInterval);
+    inGame = false;
+    cashoutBtn.style.display = "none";
+    betBtn.style.display = "block";
+    multiplierEl.textContent = crashPoint.toFixed(2) + "x 💥 CRASH";
+    multiplierEl.style.color = "#ef4444";
+
+    if (!cashedOut)
+        db.ref('rounds/' + currentRoundId + '/bets/' + currentUser.uid).set({
+            username: usernameInput.value,
+            bet: betAmount,
+            cashedAt: 0,
+            won: 0
+        });
+}
+
+function showLast24hIncome() {
+    historyList.innerHTML = '';
+    const now = Date.now();
+    const dayAgo = now - 24 * 60 * 60 * 1000;
+
+    db.ref('rounds').once('value', snap => {
+        const rounds = snap.val() || {};
+        let allBets = [];
+        let order = 0;
+
+        Object.values(rounds).forEach(round => {
+            if (round.timestamp < dayAgo) return;
+            Object.values(round.bets || {}).forEach(bet => {
+                allBets.push({
+                    username: bet.username,
+                    bet: parseFloat(bet.bet),
+                    cashedAt: parseFloat(bet.cashedAt),
+                    won: parseFloat(bet.won),
+                    timestamp: bet.timestamp ? parseInt(bet.timestamp) : parseInt(round.timestamp),
+                    order: order++
+                });
+            });
+        });
+
+        allBets.sort((a, b) => {
+            if (b.timestamp !== a.timestamp) return b.timestamp - a.timestamp;
+            return a.order - b.order;
+        });
+
+        allBets.forEach(bet => {
+            const li = document.createElement('li');
+            const cashoutText = bet.cashedAt > 0 ? bet.cashedAt + "x" : "---";
+            const winLoseText = bet.won > 0 ? `✅ Win: ৳${bet.won.toFixed(2)}` : `❌ Lose: -৳${bet.bet.toFixed(2)}`;
+            li.textContent = `👤 ${bet.username} — Bet: ৳${bet.bet.toFixed(2)} — x: ${cashoutText} — ${winLoseText}`;
+            li.className = bet.won > 0 ? 'win' : 'lose';
+            historyList.appendChild(li);
+        });
+    });
+}
+setInterval(showLast24hIncome, 5000);
+
+betBtn.addEventListener('click', startGame);
+cashoutBtn.addEventListener('click', cashout);
+
+depositBtnEl.addEventListener('click', () => { depositModal.style.display = 'flex'; });
+closeDeposit.addEventListener('click', () => { depositModal.style.display = 'none'; });
+submitDeposit.addEventListener('click', () => {
+    let amount = parseInt(depositAmount.value);
+    let trx = trxId.value.trim();
+    if (isNaN(amount) || amount < 200 || amount > 30000) { alert("Deposit limit: 200-30000৳"); return; }
+    if (!trx) { alert("Enter Transaction ID"); return; }
+    db.ref('deposits').push({ uid: currentUser.uid, username: usernameInput.value, amount, trxId: trx, status: "pending", timestamp: Date.now() });
+    alert("✅ Deposit request sent to Admin!");
+    depositAmount.value = "";
+    trxId.value = "";
+    depositModal.style.display = 'none';
+});
+
+withdrawBtnEl.addEventListener('click', () => { withdrawModal.style.display = 'flex'; });
+closeWithdraw.addEventListener('click', () => { withdrawModal.style.display = 'none'; });
+withdrawBtnModal.addEventListener('click', () => {
+    let number = withdrawNumber.value.trim();
+    let amount = parseInt(withdrawAmount.value);
+    if (!number.startsWith("+88")) { alert("Enter valid Bkash number (+88)"); return; }
+    if (isNaN(amount) || amount < 1000 || amount > 10000) { alert("Withdraw limit: 1000-10000৳"); return; }
+    if (balance < amount) { alert("Not enough balance!"); return; }
+    balance -= amount;
+    updateBalance();
+    db.ref('withdraws').push({ uid: currentUser.uid, username: usernameInput.value, number, amount, status: "pending", timestamp: Date.now() });
+    alert("✅ Withdraw request sent to Admin!");
+    withdrawNumber.value = "";
+    withdrawAmount.value = "";
+    withdrawModal.style.display = 'none';
+});
+ </script>
+
+</body>
+</html>
